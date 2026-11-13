@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portafolio de Estiven Bedoya Sierra: proyectos web, apps, juegos y más.">
+<!-- Icono de la pestaña (emoji). Cambia el 🚀 por el que quieras -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+<title>Estiven Bedoya Sierra · Portafolio</title>
+<!-- Estilos: toda la apariencia está en css/styles.css -->
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- Fondo animado de partículas (lo dibuja main.js) y barra de progreso de scroll -->
+<canvas id='bg'></canvas><div id='bar'></div>
+<div class="w">
+<!-- MENÚ: logo y enlaces. Cada href="#..." apunta al id de una sección -->
+<nav><b>EBS<span style="color:var(--ac)">.dev</span></b><div><a href="#proyectos">Proyectos</a><a href="#skills">Skills</a><a href="#contacto">Contacto</a><button id="th" aria-label="Cambiar tema">◐</button></div></nav>
+
+<!-- PORTADA: edita aquí tu nombre, descripción y botones. Las frases que se escriben solas están en main.js -->
+<header class="hero">
+<span class="tag">👋 Hola, soy</span>
+<h1>Estiven Bedoya Sierra<br><span>Desarrollador Java &amp; Web</span></h1>
+<div class='typed'>Me gusta crear <b id='ty'></b><i class='cur'></i></div>
+<p>Programador backend con Java, Spring y SQL, aprendiendo frontend con React, Angular y Vue. Aquí reúno mis proyectos, páginas web, juegos y experimentos.</p>
+<a class="btn" href="#proyectos">Ver proyectos</a><a class="btn o" href="#contacto">Contáctame</a>
+<div class="stats"><div class="stat"><b id="n1">0</b><small>Proyectos</small></div><div class="stat"><b id="n2">0</b><small>Categorías</small></div><div class="stat"><b id="n3">0</b><small>Tecnologías</small></div></div>
+</header>
+
+<!-- PROYECTOS DESTACADOS: las tarjetas se generan solas desde data.js (lista P). No hace falta editar esta sección -->
+<section id="proyectos">
+<h2>Proyectos destacados</h2>
+<input id="q" type="search" placeholder="Buscar proyecto o tecnología…">
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<div class="none" id="none" hidden>No hay resultados 🤷</div>
+</section>
+
+<!-- PRÁCTICAS Y EJERCICIOS: tarjetas generadas desde data.js (lista PR) -->
+<section id="pr">
+<h2>Prácticas y ejercicios</h2>
+<p style="color:var(--mu);margin-top:-6px">Ejercicios de clase y proyectos académicos con los que fui aprendiendo.</p>
+<div class="grid" id="grid2"></div>
+</section>
+
+<!-- TECNOLOGÍAS: se generan solas (ver main.js) -->
+<section id="skills">
+<h2>Tecnologías</h2>
+<div class="sk" id="sk"></div>
+</section>
+
+<!-- CONTACTO: los enlaces se llenan con PERFIL de data.js. Para cambiar el texto de un botón, edítalo aquí -->
+<section id="contacto">
+<h2>Contacto</h2>
+<p style="color:var(--mu)">¿Tienes una idea o un proyecto? Hablemos.</p>
+<a class="btn" id="mail" href="#">✉️ Correo</a><a class="btn o" id="gh" href="#">GitHub</a><a class='btn o' id='li' href='#'>💬 WhatsApp 324 632 5268</a><p class='hd'>@Papu_dev</p>
+</section>
+
+<!-- PIE DE PÁGINA -->
+<footer>© <span id="y"></span> Estiven Bedoya Sierra · Hecho con ☕ y código</footer>
+</div>
+
+<!-- Scripts (el ORDEN importa):
+     1) data.js → tus proyectos y datos de contacto (aquí editas contenido)
+     2) main.js → la lógica y las animaciones -->
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
