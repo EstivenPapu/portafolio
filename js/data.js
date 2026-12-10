@@ -34,19 +34,21 @@ var PERFIL={correo:"papubeatboy@gmail.com",github:"https://github.com/EstivenPap
 var P=[
 {t:"Mi reproductor personal",ic:"🎵",cat:"Apps",d:"App web instalable (PWA) para reproducir música local sin anuncios. Nació del cansancio de los anuncios; sigue en desarrollo para sumar música de internet.",tags:["PWA","JavaScript","Service Worker"],demo:"https://estivenpapu.github.io/miReproductor/",repo:"https://github.com/EstivenPapu/miReproductor"},
 {t:"Dance Control",ic:"💃",cat:"Apps",d:"PWA para preparar y dar clases de baile: velocidad sin cambiar el tono, secciones con loop, entrada 5-6-7-8, conteo, temporizador por bloque y biblioteca de coreografías con video.",tags:["PWA","JavaScript","Audio"],demo:"https://estivenpapu.github.io/dance-control/",repo:""},
-{t:"Cartelera Cultural El Santuario",ic:"🎭",cat:"Web",d:"Cartelera para mostrar a los turistas los próximos eventos y lo que se puede hacer en el municipio de El Santuario. Primera versión, en crecimiento.",tags:["HTML","CSS","JavaScript"],demo:"https://estivenpapu.github.io/Cartelera_Cultural_El_Santuario/",repo:""},
 {t:"Landing page Venta de Oro",ic:"🪙",cat:"Web",d:"Landing page para una empresa de oro que quería dar a conocer sus servicios. Mi primer trabajo real.",tags:["HTML","CSS","Cliente real"],demo:"https://estivenpapu.github.io/ventadeoro/",repo:""},
-{t:"Registro de multas",ic:"🧾",cat:"Web",d:"Registro de multas para una comunidad: cada persona consulta por sí sola sus multas pendientes o si está a paz y salvo. Versión 1.",tags:["JavaScript","Web","Comunidad"],demo:"https://estivenpapu.github.io/Registro-de-multas/",repo:"https://github.com/EstivenPapu/Registro-de-multas"},
-{t:"Info Empleados",ic:"👥",cat:"Web",d:"Aplicación web para gestionar empleados.",tags:["JavaScript","CRUD"],demo:"https://estivenpapu.github.io/infoempleados/",repo:""},
+{t:"Registro de multas",ic:"🧾",cat:"Web",d:"Registro de multas para una comunidad: cada persona consulta por sí sola sus multas pendientes o si está a paz y salvo. Versión 1.",tags:["JavaScript","Web"],demo:"https://estivenpapu.github.io/Registro-de-multas/",repo:"https://github.com/EstivenPapu/Registro-de-multas"},
 {t:"Escape Maze",ic:"🌀",cat:"Juegos",d:"Juego de laberinto hecho en Godot y publicado en itch.io.",tags:["Godot","itch.io"],demo:"https://papufullgames.itch.io/escape-maze",repo:""},
 {t:"Zombie Hordes",ic:"🧟",cat:"Juegos",d:"Shooter de matar zombies por oleadas, publicado en itch.io.",tags:["Juego","itch.io"],demo:"https://papufullgames.itch.io/zombiehordes",repo:""},
+{t:"HellWorld",ic:"👹",cat:"Juegos",d:"RPG de acción de mundo abierto, historia, misiones segundarias y jefes",tags:["Juego","WEB"],demo:"https://estivenpapu.github.io/HellWorld/",repo:"https://github.com/EstivenPapu/HellWorld"},
 ];
 /* --- PRÁCTICAS Y EJERCICIOS --- (ejercicios de clase, proyectos académicos) */
 var PR=[
 {pr:1,t:"Laberinto de 5 niveles",ic:"🧩",cat:"Juegos",d:"Juego sencillo de laberinto con 5 niveles, jugable en el navegador.",tags:["JavaScript","Juego web"],demo:"https://game-laberinto.vercel.app/",repo:""},
 {pr:1,t:"Práctica SQL",ic:"🗄️",cat:"Base de datos",d:"Cuestionario con nota de 0.0 a 5.0 con 20 preguntas de SQL para practicar.",tags:["SQL","HTML","JavaScript"],demo:"https://estivenpapu.github.io/practica-sql/",repo:""},
 {pr:1,t:"Sistema de parqueadero",ic:"🅿️",cat:"Java",d:"Aplicación de consola en Java para controlar ingresos y salidas de vehículos, con Git.",tags:["Java","Scanner","Git"],demo:"",repo:"https://github.com/EstivenPapu/SistemaParqueadero"},
-{pr:1,t:"Administración de un hotel",ic:"🏨",cat:"Java",d:"Check-in y check-out de huéspedes con factura, por consola.",tags:["Java","POO"],demo:"",repo:""},
-{pr:1,t:"Proyecto Integrador",ic:"🏫",cat:"Web",d:"Panel académico con Dashboard, Cursos, Estudiantes y Matrículas.",tags:["HTML","CSS"],demo:"",repo:"https://github.com/EstivenPapu/ProyectoIntegrador"},
-{pr:1,t:"Proyecto Responsive",ic:"📱",cat:"Web",d:"Práctica de diseño responsive.",tags:["HTML","CSS","Responsive"],demo:"",repo:"https://github.com/EstivenPapu/Proyecto-Responsive"}
+{pr:1,t:"Proyecto Integrador",ic:"🏫",cat:"Web",d:"Panel académico con Dashboard, Cursos, Estudiantes y Matrículas.",tags:["HTML","CSS"],demo:"https://estivenpapu.github.io/ProyectoIntegrador/",repo:"https://github.com/EstivenPapu/ProyectoIntegrador"},
+{pr:1,t:"Proyecto Responsive",ic:"📱",cat:"Web",d:"Práctica de diseño responsive.",tags:["HTML","CSS","Responsive"],demo:"",repo:"https://github.com/EstivenPapu/Proyecto-Responsive"},
+{pr:1,t:"Info Empleados",ic:"👥",cat:"Web",d:"Aplicación web para gestionar empleados.",tags:["JavaScript","CRUD"],demo:"https://estivenpapu.github.io/infoempleados/",repo:""},
+{pr:1,t:"Cartelera Cultural El Santuario",ic:"🎭",cat:"Web",d:"Cartelera para mostrar a los turistas los próximos eventos y lo que se puede hacer en el municipio de El Santuario. Primera versión, en crecimiento.",tags:["HTML","CSS","JavaScript"],demo:"https://estivenpapu.github.io/Cartelera_Cultural_El_Santuario/",repo:""}
+
+
 ];
