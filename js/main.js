@@ -16,6 +16,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 var cats=["Todos"].concat(P.map(function(p){return p.cat}).filter(function(v,i,a){return a.indexOf(v)===i}));
 /* Lista de tecnologías únicas: sale de las etiquetas (tags) de todos los proyectos */
 var techs=P.concat(PR).reduce(function(a,p){p.tags.forEach(function(t){if(a.indexOf(t)<0)a.push(t)});return a},[]);
+var catAll=P.concat(PR).map(function(p){return p.cat}).filter(function(v,i,a){return a.indexOf(v)===i});
 /* ---------- 2. RENDER ----------
    chips(): dibuja los botones de filtro; el activo lleva la clase "on" */
 function chips(){$("chips").innerHTML=cats.map(function(c){return '<button class="chip'+(c===cat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("")}
@@ -50,8 +51,8 @@ $("q").oninput=function(e){q=e.target.value.toLowerCase().trim();draw()};
    Agrega aquí las tecnologías que dominas aunque no aparezcan en un proyecto. */
 $("sk").innerHTML=techs.concat(["Spring","SQL Server","Git","VS Code","IntelliJ"]).filter(function(v,i,a){return a.indexOf(v)===i}).map(function(t){return'<span>'+esc(t)+'</span>'}).join("");
 /* Contadores de la portada y enlaces de contacto (vienen de PERFIL en data.js); también el año del pie de página */
-$("n1").textContent=P.length;$("n2").textContent=cats.length-1;$("n3").textContent=techs.length;
-$("mail").href="mailto:"+PERFIL.correo;$("gh").href=PERFIL.github;$("li").href=PERFIL.linkedin;$("y").textContent=new Date().getFullYear();
+$("n1").textContent=P.length;$("n2").textContent=catAll.length;$("n3").textContent=techs.length;
+$("mail").href="mailto:"+PERFIL.correo;$("gh").href=PERFIL.github;$("li").href=PERFIL.whatsapp;$("y").textContent=new Date().getFullYear();
 /* Botón ◐ del menú: alterna entre modo claro y oscuro */
 $("th").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);r.setAttribute("data-theme",d?"light":"dark")};
 /* =====================================================================
@@ -59,7 +60,7 @@ $("th").onclick=function(){var r=document.documentElement,d=r.getAttribute("data
    rm → true si el usuario pidió "reducir movimiento" en su dispositivo;
         en ese caso se desactivan los efectos pesados (accesibilidad).
    ===================================================================== */
-var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,de=document.documentElement,io,M={x:-999,y:-999};
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,de=document.documentElement,io;
 function qa(s){return[].slice.call(document.querySelectorAll(s))}
 /* Elementos que aparecen con efecto al hacer scroll (clase "rv").
    Agrega más selectores CSS a esta lista para animar otros elementos. */
@@ -83,16 +84,13 @@ function onS(){var y=scrollY,h=de.scrollHeight-innerHeight;de.style.setProperty(
 addEventListener('scroll',onS,{passive:true});onS();
 /* Mouse/touch sobre elementos:
    - .card → inclinación 3D (8 = grados máximos) y brillo que sigue el cursor
-   - .btn  → efecto imán (.18 y .28 = fuerza del movimiento)
-   - guarda la posición del puntero (M) para el fondo de partículas */
+   - .btn  → efecto imán (.18 y .28 = fuerza del movimiento) */
 document.addEventListener('pointermove',function(e){var m=e.pointerType==='mouse',c=e.target.closest&&e.target.closest('.card'),b=e.target.closest&&e.target.closest('.btn');
  if(c){var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');if(m&&c.classList.contains('in')){c.classList.add('tilt');c.style.transform='perspective(700px) rotateX('+((y/r.height-.5)*-8)+'deg) rotateY('+((x/r.width-.5)*8)+'deg) translateY(-3px)'}}
  if(b&&m){var q2=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-q2.left-q2.width/2)*.18)+'px,'+((e.clientY-q2.top-q2.height/2)*.28)+'px)'}
- M.x=e.clientX;M.y=e.clientY});
+});
 /* Al sacar el puntero de una card o botón, se restablece su posición normal */
 document.addEventListener('pointerout',function(e){var c=e.target.closest&&e.target.closest('.card,.btn');if(c&&!c.contains(e.relatedTarget)){c.style.transform='';c.classList.remove('tilt')}});
-/* En pantallas táctiles, al levantar el dedo se quita la interacción con las partículas */
-addEventListener('pointerup',function(e){if(e.pointerType!=='mouse'){M.x=M.y=-999}});
 /* Efecto onda (ripple) al hacer clic en botones y filtros */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.btn,.chip');if(!b)return;var r=b.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);s.className='rp';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},650)});
 /* =====================================================================
@@ -100,21 +98,18 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
    Ajustes rápidos:
    - Cantidad de partículas: Math.min(70, ...) en rs() → cambia 70
    - Distancia para unirse con líneas: 12100 (= 110 píxeles al cuadrado)
-   - Radio de reacción al puntero: 140
    - Colores: salen de --ac y --ac2 en styles.css
    ===================================================================== */
 var cv=$('bg'),cx=cv.getContext('2d'),cw,ch,pts=[],sp=[],c1='#5b5bf0',c2='#14b8a6',fr=0;
 /* rs(): ajusta el tamaño del canvas a la pantalla y crea las partículas (se repite al redimensionar) */
 function rs(){var d=Math.min(devicePixelRatio||1,2);cw=innerWidth;ch=innerHeight;cv.width=cw*d;cv.height=ch*d;cx.setTransform(d,0,0,d,0,0);pts=[];for(var k=0,n=Math.min(70,Math.floor(cw*ch/15000));k<n;k++)pts.push({x:Math.random()*cw,y:Math.random()*ch,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5})}
-/* loop(): dibuja cada fotograma: mueve partículas, líneas entre cercanas, línea hacia el puntero y chispas */
+/* loop(): dibuja cada fotograma: mueve partículas, líneas entre cercanas y chispas */
 function loop(){
  if(fr++%40===0){var s=getComputedStyle(de);c1=s.getPropertyValue('--ac').trim()||c1;c2=s.getPropertyValue('--ac2').trim()||c2}
  cx.clearRect(0,0,cw,ch);
  pts.forEach(function(p,a){
   if(!rm){p.x+=p.vx;p.y+=p.vy}
   if(p.x<0||p.x>cw)p.vx*=-1;if(p.y<0||p.y>ch)p.vy*=-1;
-  var dx=M.x-p.x,dy=M.y-p.y,dm=Math.sqrt(dx*dx+dy*dy);
-  if(dm<140){if(!rm){p.x+=dx*.012;p.y+=dy*.012}cx.globalAlpha=(1-dm/140)*.6;cx.strokeStyle=c2;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(M.x,M.y);cx.stroke()}
   cx.globalAlpha=.7;cx.fillStyle=c1;cx.beginPath();cx.arc(p.x,p.y,1.8,0,6.3);cx.fill();
   for(var b=a+1;b<pts.length;b++){var q3=pts[b],ex=p.x-q3.x,ey=p.y-q3.y,dd=ex*ex+ey*ey;if(dd<12100){cx.globalAlpha=(1-dd/12100)*.3;cx.strokeStyle=c1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q3.x,q3.y);cx.stroke()}}
  });

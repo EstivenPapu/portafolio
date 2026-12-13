@@ -25,9 +25,9 @@
    (o "Ejercicio académico" en las de PR).
    ===================================================================== */
 /* --- PERFIL: correo, GitHub y WhatsApp ---
-   "linkedin" guarda el enlace de WhatsApp (formato wa.me/57 + número).
+   "whatsapp" guarda el enlace de WhatsApp (formato wa.me/57 + número).
    Si prefieres LinkedIn, cambia ese enlace y el texto del botón en index.html */
-var PERFIL={correo:"papubeatboy@gmail.com",github:"https://github.com/EstivenPapu",linkedin:"https://wa.me/573246325268"};
+var PERFIL={correo:"papubeatboy@gmail.com",github:"https://github.com/EstivenPapu",whatsapp:"https://wa.me/573246325268"};
 /* cat: Web | Java | Base de datos | Juegos | Apps | IA
    demo: enlace a la página en vivo · repo: enlace a GitHub (déjalos "" si aún no los tienes) */
 /* --- PROYECTOS DESTACADOS --- (el orden de la lista es el orden en pantalla) */
@@ -38,7 +38,7 @@ var P=[
 {t:"Registro de multas",ic:"🧾",cat:"Web",d:"Registro de multas para una comunidad: cada persona consulta por sí sola sus multas pendientes o si está a paz y salvo. Versión 1.",tags:["JavaScript","Web"],demo:"https://estivenpapu.github.io/Registro-de-multas/",repo:"https://github.com/EstivenPapu/Registro-de-multas"},
 {t:"Escape Maze",ic:"🌀",cat:"Juegos",d:"Juego de laberinto hecho en Godot y publicado en itch.io.",tags:["Godot","itch.io"],demo:"https://papufullgames.itch.io/escape-maze",repo:""},
 {t:"Zombie Hordes",ic:"🧟",cat:"Juegos",d:"Shooter de matar zombies por oleadas, publicado en itch.io.",tags:["Juego","itch.io"],demo:"https://papufullgames.itch.io/zombiehordes",repo:""},
-{t:"HellWorld",ic:"👹",cat:"Juegos",d:"RPG de acción de mundo abierto, historia, misiones segundarias y jefes",tags:["Juego","WEB"],demo:"https://estivenpapu.github.io/HellWorld/",repo:"https://github.com/EstivenPapu/HellWorld"},
+{t:"HellWorld",ic:"👹",cat:"Juegos",d:"RPG de acción de mundo abierto, historia, misiones segundarias y jefes",tags:["Juegos","Web"],demo:"https://estivenpapu.github.io/HellWorld/",repo:"https://github.com/EstivenPapu/HellWorld"},
 ];
 /* --- PRÁCTICAS Y EJERCICIOS --- (ejercicios de clase, proyectos académicos) */
 var PR=[
