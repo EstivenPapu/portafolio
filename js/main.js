@@ -51,7 +51,12 @@ $("sk").innerHTML=SKILLS.map(function(t){return'<span>'+esc(t)+'</span>'}).join(
 $("n1").textContent=P.length;$("n2").textContent=catAll.length;$("n3").textContent=SKILLS.length;
 $("mail").href="mailto:"+PERFIL.correo;$("gh").href=PERFIL.github;$("li").href=PERFIL.whatsapp;$("y").textContent=new Date().getFullYear();
 /* Botón ◐ del menú: alterna entre modo claro y oscuro */
-$("th").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);r.setAttribute("data-theme",d?"light":"dark")};
+$("th").onclick=function(){
+ var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
+ r.setAttribute("data-theme",d?"light":"dark");
+ this.setAttribute("aria-pressed",String(!d));
+ this.setAttribute("aria-label",d?"Cambiar a tema oscuro":"Cambiar a tema claro");
+};
 /* =====================================================================
    4. ANIMACIONES Y EFECTOS
    rm → true si el usuario pidió "reducir movimiento" en su dispositivo;

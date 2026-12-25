@@ -22,7 +22,20 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-app
 /* ---------- 3. MENÚ, PORTADA Y SECCIONES ---------- */
 nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
 nav b{font-size:18px}
-nav a,nav button{color:var(--mu);text-decoration:none;font-size:14px;margin-left:14px;background:none;border:0;cursor:pointer;font-family:inherit}
+nav div{display:flex;align-items:center;gap:2px}
+nav a,nav button{color:var(--mu);text-decoration:none;font-size:14px;background:none;border:0;cursor:pointer;font-family:inherit}
+nav a:focus-visible,nav button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+/* Enlaces del menú: pill animado al pasar, presionar o estar en la sección activa */
+nav a{position:relative;display:inline-flex;align-items:center;padding:7px 11px;border-radius:999px;font-weight:600;isolation:isolate;transition:color .25s ease,transform .18s ease}
+nav a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 18%,transparent),color-mix(in srgb,var(--ac2) 18%,transparent));opacity:0;transform:scale(.86);transition:opacity .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+nav a::after{content:"";position:absolute;left:50%;bottom:1px;width:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--ac),var(--ac2));opacity:.9;transform:translateX(-50%);transition:width .28s cubic-bezier(.2,.8,.2,1)}
+nav a:hover,nav a:focus-visible{color:var(--tx);transform:translateY(-2px)}
+nav a:hover::before,nav a:focus-visible::before{opacity:1;transform:scale(1)}
+nav a:hover::after,nav a:focus-visible::after{width:42%}
+/* Botón de tema: gira y brilla al pasar */
+#th{position:relative;display:grid;place-items:center;width:34px;height:34px;margin-left:6px;padding:0;border:1px solid var(--bd);border-radius:50%;background:var(--card);color:var(--mu);line-height:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),color .25s ease,border-color .25s ease,background .25s ease,box-shadow .3s ease}
+#th svg{display:block}
+#th:hover,#th:focus-visible{color:var(--ac);border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card));transform:rotate(180deg) scale(1.1);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 14%,transparent),0 6px 18px color-mix(in srgb,var(--ac) 30%,transparent)}
 /* Portada */
 .hero{padding:40px 0 28px}
 .tag{display:inline-block;font-size:13px;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);padding:4px 12px;border-radius:99px}
@@ -99,4 +112,5 @@ h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));backgro
 /* Etiquetas de tecnologías con salto al pasar el mouse */
 .sk span{transition:transform .2s,border-color .2s}.sk span:hover{transform:translateY(-3px) rotate(-2deg);border-color:var(--ac)}
 /* Accesibilidad: si el usuario pidió menos movimiento, se apagan las animaciones */
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}nav a,nav a::before,nav a::after,#th{transition:none}*{animation:none!important}}
+@media (max-width:420px){nav a{font-size:13px;padding:6px 8px}#th{width:32px;height:32px;margin-left:2px}}
