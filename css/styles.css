@@ -96,7 +96,7 @@ h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));backgro
 .btn:hover{box-shadow:0 8px 24px color-mix(in srgb,var(--ac) 45%,transparent)}.btn:active,.chip:active{transform:scale(.94)}.chip:hover{transform:translateY(-2px);border-color:var(--ac)}
 /* Onda al hacer clic (ripple) */
 .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}@keyframes rp{to{transform:scale(4);opacity:0}}
-/* Etiquetas de tecnologías con salto al pasar el mouse; .hd = texto @Papu_dev */
-.sk span{transition:transform .2s,border-color .2s}.sk span:hover{transform:translateY(-3px) rotate(-2deg);border-color:var(--ac)}.hd{color:var(--ac);font-weight:600;margin:6px 0 0}
+/* Etiquetas de tecnologías con salto al pasar el mouse */
+.sk span{transition:transform .2s,border-color .2s}.sk span:hover{transform:translateY(-3px) rotate(-2deg);border-color:var(--ac)}
 /* Accesibilidad: si el usuario pidió menos movimiento, se apagan las animaciones */
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}

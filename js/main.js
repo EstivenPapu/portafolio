@@ -14,8 +14,6 @@ var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 /* Lista de categorías para los filtros: sale sola de los proyectos destacados (P) */
 var cats=["Todos"].concat(P.map(function(p){return p.cat}).filter(function(v,i,a){return a.indexOf(v)===i}));
-/* Lista de tecnologías únicas: sale de las etiquetas (tags) de todos los proyectos */
-var techs=P.concat(PR).reduce(function(a,p){p.tags.forEach(function(t){if(a.indexOf(t)<0)a.push(t)});return a},[]);
 var catAll=P.concat(PR).map(function(p){return p.cat}).filter(function(v,i,a){return a.indexOf(v)===i});
 /* ---------- 2. RENDER ----------
    chips(): dibuja los botones de filtro; el activo lleva la clase "on" */
@@ -47,11 +45,10 @@ function draw(){
 $("chips").onclick=function(e){var c=e.target.getAttribute("data-c");if(c){cat=c;chips();draw()}};
 /* Escribir en el buscador → filtra por título, descripción o tecnologías */
 $("q").oninput=function(e){q=e.target.value.toLowerCase().trim();draw()};
-/* Sección "Tecnologías": usa las tecnologías de los proyectos MÁS las de esta lista.
-   Agrega aquí las tecnologías que dominas aunque no aparezcan en un proyecto. */
-$("sk").innerHTML=techs.concat(["Spring","SQL Server","Git","VS Code","IntelliJ"]).filter(function(v,i,a){return a.indexOf(v)===i}).map(function(t){return'<span>'+esc(t)+'</span>'}).join("");
+/* Sección "Tecnologías": usa la lista SKILLS de data.js (alineada con el CV). */
+$("sk").innerHTML=SKILLS.map(function(t){return'<span>'+esc(t)+'</span>'}).join("");
 /* Contadores de la portada y enlaces de contacto (vienen de PERFIL en data.js); también el año del pie de página */
-$("n1").textContent=P.length;$("n2").textContent=catAll.length;$("n3").textContent=techs.length;
+$("n1").textContent=P.length;$("n2").textContent=catAll.length;$("n3").textContent=SKILLS.length;
 $("mail").href="mailto:"+PERFIL.correo;$("gh").href=PERFIL.github;$("li").href=PERFIL.whatsapp;$("y").textContent=new Date().getFullYear();
 /* Botón ◐ del menú: alterna entre modo claro y oscuro */
 $("th").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);r.setAttribute("data-theme",d?"light":"dark")};
@@ -75,7 +72,7 @@ function reveal(){
 }
 /* Máquina de escribir de la portada. Edita la lista W con tus frases.
    Velocidades: 85 ms al escribir, 40 ms al borrar, 1400 ms de pausa al terminar. */
-(function(){var W=['apps instalables (PWA)','páginas web','juegos','backends con Java','cosas con código'],i=0,j=0,del=false,t=$('ty');if(rm){t.textContent=W[0];return}
+(function(){var W=['interfaces con JavaScript','páginas web modernas','apps instalables (PWA)','proyectos con Vue 3','aplicaciones con Supabase','juegos en Canvas'],i=0,j=0,del=false,t=$('ty');if(rm){t.textContent=W[0];return}
  function tick(){var w=W[i];j+=del?-1:1;t.textContent=w.slice(0,j);var d=del?40:85;if(!del&&j===w.length){del=true;d=1400}else if(del&&j===0){del=false;i=(i+1)%W.length;d=350}setTimeout(tick,d)}tick()})();
 /* Contadores que suben de 0 al valor final. 1200 = duración en milisegundos */
 ['n1','n2','n3'].forEach(function(id){var el=$(id),n=+el.textContent,t0=performance.now();if(rm)return;(function f(t){var p=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)});
